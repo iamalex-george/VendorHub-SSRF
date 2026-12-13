@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f5ef">
+    <title>VendorHub | Sign In</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body class="login-page">
+    <main class="login-layout">
+        <section class="login-card" aria-labelledby="login-heading">
+
+            <div class="login-brand">
+                <div class="brand-mark" aria-hidden="true">V</div>
+                <span>VendorHub</span>
+            </div>
+
+            <div class="login-heading">
+                <p class="login-eyebrow">DOCUMENT MANAGEMENT PORTAL</p>
+                <h1 id="login-heading">Welcome back</h1>
+                <p>Sign in to access your document workspace.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="login-notifications" aria-live="polite">
+                        {% for category, message in messages %}
+                            <p class="message {{ category }}" role="alert">
+                                {{ message }}
+                            </p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="login-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="login-field">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                </div>
+
+                <div class="login-field">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-submit">
+                    Sign In
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <span class="security-indicator" aria-hidden="true"></span>
+                <span>Authorized access only</span>
+            </div>
+        </section>
+
+        <p class="login-copyright">
+            VendorHub Document Management Portal
+        </p>
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const passwordToggle = document.getElementById("password-toggle");
+
+        passwordToggle.addEventListener("click", () => {
+            const isPasswordHidden = passwordInput.type === "password";
+
+            passwordInput.type = isPasswordHidden ? "text" : "password";
+            passwordToggle.textContent = isPasswordHidden ? "Hide" : "Show";
+            passwordToggle.setAttribute(
+                "aria-label",
+                isPasswordHidden ? "Hide password" : "Show password"
+            );
+            passwordToggle.setAttribute(
+                "aria-pressed",
+                String(isPasswordHidden)
+            );
+        });
+    </script>
+</body>
+</html>

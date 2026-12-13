@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VendorHub | Dashboard</title>
+</head>
+<body>
+    <main>
+        {% if lab_state and lab_state.solved %}
+            <section
+                id="lab-success-banner"
+                class="success-dropdown{% if play_success_sound %} success-dropdown--enter{% endif %}"
+                role="status"
+                aria-live="polite"
+                data-play-sound="{{ 'true' if play_success_sound else 'false' }}"
+            >
+                <strong>Congratulations! You Have Solved the Lab!</strong>
+                <p>You successfully completed the SSRF redirect challenge.</p>
+            </section>
+        {% endif %}
+        <h1>VendorHub Dashboard</h1>
+
+        <p>Welcome, {{ username }}!</p>
+        <p>You are successfully authenticated.</p>
+
+        <!-- Application messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section aria-label="Notifications">
+                    {% for category, message in messages %}
+                        <p class="message {{ category }}">{{ message }}</p>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <hr>
+
+        <!-- Document fetching -->
+        <section>
+            <h2>Fetch a Document</h2>
+            <p>Enter a document title and its URL to retrieve and save it.</p>
+
+            <form method="POST" action="{{ url_for('fetch_document_route') }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+
+                <div>
+                    <label for="title">Document Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        maxlength="120"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="document_url">Document URL</label>
+                    <input
+                        type="url"
+                        id="document_url"
+                        name="document_url"
+                        placeholder="http://127.0.0.1:8001/document"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Fetch Document</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <!-- Saved documents -->
+        <section>
+            <h2>Saved Documents</h2>
+
+            {% if documents %}
+                {% for document in documents %}
+                    <article>
+                        <h3>{{ document.title }}</h3>
+
+                        <p>Source URL: {{ document.source_url }}</p>
+
+                        <p>Retrieved Content:</p>
+                        <pre>{{ document.fetched_content }}</pre>
+
+                        <p>Saved: {{ document.created_at }}</p>
+                    </article>
+
+                    <hr>
+                {% endfor %}
+            {% else %}
+                <p>No documents have been fetched yet.</p>
+            {% endif %}
+        </section>
+
+        <hr>
+
+        <!-- Lab status -->
+        <section>
+            <h2>Lab Status</h2>
+
+            {% if lab_state.solved %}
+                <p>Lab Status: Solved</p>
+            {% else %}
+                <p>Lab Status: Not Solved</p>
+            {% endif %}
+
+            <p>Number of Lab Resets: {{ lab_state.reset_count }}</p>
+        </section>
+
+        <hr>
+
+        <!-- Logout -->
+        <form method="POST" action="{{ url_for('logout') }}">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+            <button type="submit">Logout</button>
+        </form>
+    </main>
+</body>
+</html>
