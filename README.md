@@ -84,7 +84,7 @@ The local laboratory uses three services:
 After publication, clone the repository using its actual GitHub URL:
 
 ```bash
-git clone https://github.com/iamalex-geoege/VendorHub-SSRF.git
+git clone https://github.com/iamalex-george/VendorHub-SSRF.git
 cd VendorHub-SSRF
 ```
 
@@ -141,15 +141,22 @@ http://127.0.0.1:5000
 
 Keep the terminal running while using the laboratory. Press `Ctrl+C` to stop all services.
 
-**Database note:** The database setup procedure must be confirmed against the repository's actual initialization code before a fresh-install procedure is documented.
+### Database Initialization
+
+The database is initialized automatically when the laboratory starts. The `run_lab.py` startup script calls `initialize_database()` before launching the application and its supporting services. This creates the SQLite database and required tables when running from a fresh clone. Existing database records are preserved during normal startup.
+
+No separate database initialization command is required.
 
 ## Demonstration Account
 
-No public login credentials are included in this repository.
+The laboratory initializes a non-privileged demonstration account for evaluation and testing:
 
-A dedicated, non-privileged demonstration account should be configured and tested before credentials are distributed for evaluation.
+- **Username:** `ghost`
+- **Password:** `protocol`
 
-Never reuse personal or administrative credentials.
+These credentials are intended exclusively for the local educational environment and are provided for tutors and project evaluators to access the demonstration application.
+
+**Security notice:** Do not reuse these credentials on other systems or expose this intentionally vulnerable laboratory to public networks. They are not suitable for production use.
 
 ## SSRF Demonstration
 
@@ -267,7 +274,7 @@ A public deployment must use a separate, hardened environment rather than exposi
 
 **Eya George Ibezimako**
 
-GitHub: [iamalex-geoege](https://github.com/iamalex-geoege)
+GitHub: [iamalex-george](https://github.com/iamalex-george)
 
 ## Disclaimer
 
