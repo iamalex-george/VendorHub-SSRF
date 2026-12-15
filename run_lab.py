@@ -5,6 +5,7 @@ import socket
 import secrets
 import subprocess
 from pathlib import Path
+from database.db import initialize_database
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -74,6 +75,10 @@ def main():
             print(f"ERROR: Port {port} is already occupied.")
             print(f"Cannot start {name}.")
             return 1
+
+    print("\nInitializing VendorHub database...")
+    initialize_database()
+    print("Database initialized successfully.")
 
     print("=" * 48)
     print("          VENDORHUB LAB STARTUP")
